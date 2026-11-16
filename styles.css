@@ -175,6 +175,7 @@ header  {
 
 .header-side-style {
     position: relative;
+    flex: 0 1 340px;
 }
 
 .image-top {
@@ -237,6 +238,7 @@ section {
     padding:  100px; 
     display: flex;
     flex-wrap: wrap;
+    gap: clamp(2rem, 5vw, 4rem);
     justify-content: space-between;
     align-items: center;
     background-color: #f8fafc;
@@ -245,6 +247,7 @@ section {
 .about-image {
     width: 340px;
     height: 440px;
+    max-width: 100%;
     border-radius:2em;
     border: 4px solid #f1f5f9;
     outline: 3px solid #f97316;
@@ -310,7 +313,7 @@ section {
 .expertise-skills {
     display: grid;
     gap: 20px 60px; /* 20px gap between rows, 60px gap between columns */
-    grid-template-columns: 1fr 1fr; /* Two columns with equal width */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .expertise-skill p {
@@ -337,7 +340,7 @@ section {
     grid-template-columns: repeat(2, 1fr);
     justify-items: center;
     align-items: center; 
-    width: 80%;
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -452,6 +455,7 @@ table tr:first-child th {
     padding: 100px; 
     margin: 0 auto;
     display: flex;
+    gap: 3rem;
     justify-content: space-between;
     align-items: center;
     background-color: #0f172a;
@@ -495,6 +499,8 @@ ul .icon {
 }
 
 .form-overall {
+    flex: 1 1 380px;
+    min-width: 0;
     width: 50%;
     height: 100%
 }
@@ -511,7 +517,7 @@ form {
 .form-overall input, textarea {
     width: 100%;
     padding:16px;
-    margin: 10px 5px;
+    margin: 10px 0;
     background-color:#1e293b;
     border: 1px solid #435168;
     border-radius: 8px;
@@ -597,19 +603,30 @@ footer h4 {
 
 @media (max-width: 992px) {
     header, #about, #expertise, #work, #pricing, #contact {
-        padding: 80px 24px; 
+        padding: 72px 32px;
         min-height: auto; 
     }
 
     header, #about, #contact {
         flex-direction: column; 
-        text-align: center;
         gap: 40px;
+    }
+
+    header, #contact {
+        text-align: center;
     }
 
     .header-top-text, .about-side-style, .form-overall {
         max-width: 100%;
         width: 100%; 
+    }
+
+    .form-overall {
+        flex-basis: auto;
+    }
+
+    .header-side-style {
+        flex-basis: auto;
     }
 
     .header-highlight {
@@ -627,21 +644,51 @@ footer h4 {
 
 @media (max-width: 640px) {
     nav {
-        padding: 0 16px;
+        height: auto;
+        min-height: 64px;
+        padding: 10px 16px;
+        align-items: flex-start;
+        flex-direction: column;
     }
     
     .nav-links {
-        display: none; 
+        display: flex;
+        width: 100%;
+        gap: 4px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-links a {
+        white-space: nowrap;
+        padding: 6px 10px;
+    }
+
+    header, #about, #expertise, #work, #pricing, #contact {
+        padding: 64px 20px;
+    }
+
+    header {
+        padding-top: 148px;
     }
 
     .header-top-text h1 {
-        font-size: 2.2rem; 
+        font-size: clamp(2rem, 8vw, 2.5rem);
     }
 
-    .header-image, .about-image {
+    .header-image {
         width: 100%;
-        max-width: 300px; 
+        max-width: 260px;
         height: auto;
+    }
+
+    .about-image {
+        display: none;
+    }
+
+    .section-title {
+        font-size: clamp(1.75rem, 7vw, 2.25rem);
     }
 
     .expertise-skills {
@@ -658,9 +705,13 @@ footer h4 {
 
     #pricing table {
         width: 100%;
-        display: block;
-        overflow-x: auto; 
-        white-space: nowrap;
+        table-layout: fixed;
+    }
+
+    #pricing th, #pricing td {
+        padding: 10px 8px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
     }
 
     th, td {
@@ -669,7 +720,12 @@ footer h4 {
     }
 
     form {
-        padding: 10px 0; 
+        padding: 10px 0;
+    }
+
+    .form-overall {
+        width: 100%;
+        padding: 0;
     }
 
     .contactlist {
